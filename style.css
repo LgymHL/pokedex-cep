@@ -1,202 +1,521 @@
 :root {
-  --vermelho: #e3350d;
-  --vermelho-escuro: #b32a0a;
+  --vermelho: #e2350d;
   --amarelo: #ffcb05;
+  --amarelo-escuro: #c79a00;
   --azul: #3b4cca;
-  --fundo: #1f2235;
-  --texto-claro: #f4f4f4;
-  --tela-escura: #1b1b1b;
-  --raio: 16px;
-  --fonte-titulo: "Press Start 2P", cursive;
-  --fonte-corpo: "Inter", sans-serif;
+  --fundo: #1e1f35;
+  --tela: #1b1b1b;
+  --painel: #262626;
+  --cinza-claro: #d9d9d9;
+  --texto: #f4f4f4;
+  --fonte: "Press Start 2P", monospace;
+  --p: 4px;
+  --cantos: polygon(
+    0 calc(var(--p) * 3), var(--p) calc(var(--p) * 3), var(--p) var(--p), calc(var(--p) * 3) var(--p), calc(var(--p) * 3) 0,
+    calc(100% - var(--p) * 3) 0, calc(100% - var(--p) * 3) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(var(--p) * 3), 100% calc(var(--p) * 3),
+    100% calc(100% - var(--p) * 3), calc(100% - var(--p)) calc(100% - var(--p) * 3), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - var(--p) * 3) calc(100% - var(--p)), calc(100% - var(--p) * 3) 100%,
+    calc(var(--p) * 3) 100%, calc(var(--p) * 3) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - var(--p) * 3), 0 calc(100% - var(--p) * 3)
+  );
+  --pilula: polygon(
+    0 calc(var(--p) * 2), var(--p) calc(var(--p) * 2), var(--p) var(--p), calc(var(--p) * 2) var(--p), calc(var(--p) * 2) 0,
+    calc(100% - var(--p) * 2) 0, calc(100% - var(--p) * 2) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(var(--p) * 2), 100% calc(var(--p) * 2),
+    100% calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - var(--p) * 2) calc(100% - var(--p)), calc(100% - var(--p) * 2) 100%,
+    calc(var(--p) * 2) 100%, calc(var(--p) * 2) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - var(--p) * 2), 0 calc(100% - var(--p) * 2)
+  );
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  background: radial-gradient(circle at top, #2b2f4a, var(--fundo));
-  color: var(--texto-claro);
-  font-family: var(--fonte-corpo);
-  min-height: 100vh;
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-h1, h2, h3 {
-  font-family: var(--fonte-titulo);
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 12px;
+  line-height: 1.6;
+  -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-weight: normal;
 }
 
 .container-principal {
-  max-width: 560px;
+  width: 100%;
+  max-width: 620px;
   margin: 0 auto;
-  padding: 32px 18px 60px;
+  padding: 24px 16px 60px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(60px, env(safe-area-inset-bottom));
 }
 
-header.pokedex-topo {
+.pokedex-topo {
   text-align: center;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 
 .pokebola {
-  width: 56px;
+  width: 64px;
+  height: 64px;
   display: block;
-  margin: 0 auto 16px;
+  margin: 0 auto 14px;
+  image-rendering: pixelated;
 }
 
-h1.titulo-principal {
-  font-size: 1.05rem;
+.titulo-principal {
+  font-size: 20px;
   color: var(--amarelo);
-  text-shadow: 2px 2px 0 var(--vermelho-escuro);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-section.dex {
+.dex {
+  --p: 6px;
   background: var(--vermelho);
-  border-radius: var(--raio);
+  clip-path: var(--cantos);
   padding: 20px;
-  margin-bottom: 32px;
-  box-shadow: 0 8px 0 var(--vermelho-escuro), 0 12px 20px rgba(0, 0, 0, 0.4);
+  margin-bottom: 40px;
 }
 
-section.dex h2 {
-  font-size: 0.85rem;
+.dex h2 {
+  font-size: 14px;
   color: #fff;
-  margin: 0 0 16px;
   text-align: center;
+  margin: 0 0 20px;
 }
 
 .tela {
-  background: var(--tela-escura);
-  border-radius: 10px;
-  padding: 16px;
-  border: 3px solid #0d0d0d;
+  --p: 4px;
+  background: var(--tela);
+  clip-path: var(--cantos);
+  padding: 20px;
 }
 
-form.form-dex {
+.form-dex {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
 }
 
-form.form-dex input[type="text"] {
+.form-dex input {
+  --p: 4px;
   flex: 1;
-  padding: 10px 12px;
-  border-radius: 8px;
+  min-width: 0;
   border: none;
-  font-family: var(--fonte-corpo);
-  font-size: 0.95rem;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--cinza-claro);
+  color: #1b1b1b;
+  font-family: var(--fonte);
+  font-size: 16px;
+  padding: 14px 16px;
+  clip-path: var(--pilula);
 }
 
-form.form-dex input[type="text"]:focus {
-  outline: 3px solid var(--amarelo);
+.form-dex input::placeholder {
+  color: #8a8a8a;
+  opacity: 1;
 }
 
-form.form-dex button {
+.form-dex input:focus {
+  outline: none;
+  background: #fff;
+}
+
+button {
+  font-family: var(--fonte);
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+.form-dex button {
+  --p: 4px;
+  flex-shrink: 0;
+  min-height: 48px;
   background: var(--amarelo);
   color: #1b1b1b;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.1s ease;
+  font-size: 12px;
+  padding: 0 16px;
+  clip-path: var(--pilula);
+  box-shadow: inset 0 -4px 0 var(--amarelo-escuro);
 }
 
-form.form-dex button:hover {
-  transform: translateY(-1px);
+.form-dex button:active:not(:disabled) {
+  box-shadow: inset 0 4px 0 var(--amarelo-escuro);
 }
 
-form.form-dex button:disabled {
-  opacity: 0.6;
+button:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .status {
-  font-family: var(--fonte-corpo);
-  font-size: 0.85rem;
   color: var(--amarelo);
-  min-height: 1.2em;
-  margin: 4px 0;
+  font-size: 10px;
+  min-height: 16px;
+  margin: 8px 0;
 }
 
 .status.erro {
   color: #ff6b6b;
-  font-weight: 700;
 }
 
-dl#resultado-cep {
-  background: #262626;
-  border-radius: 8px;
-  padding: 12px 16px;
+.painel {
+  --p: 4px;
+  background: var(--painel);
+  clip-path: var(--cantos);
+  padding: 20px;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
-dl#resultado-cep dt {
+#resultado-cep dt {
   color: var(--amarelo);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 12px;
 }
 
-dl#resultado-cep dd {
-  color: #fff;
-  margin: 0 0 10px;
-  font-size: 0.95rem;
+#resultado-cep dd {
+  margin: 4px 0 12px;
+  font-size: 12px;
 }
 
-ul#historico-cep {
+#resultado-cep dd:last-child {
+  margin-bottom: 0;
+}
+
+#historico-cep {
   list-style: none;
   padding: 0;
   margin: 12px 0 0;
 }
 
-ul#historico-cep li {
-  color: #cfcfcf;
-  font-size: 0.8rem;
-  padding: 4px 0;
-  border-top: 1px dashed #444;
+#historico-cep li {
+  color: #b5b5b5;
+  font-size: 10px;
+  padding: 6px 0;
+  border-top: 4px dotted #3a3a3a;
 }
 
-#resultado-pokemon {
-  background: #262626;
-  border-radius: 8px;
-  padding: 16px;
+.poke-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.poke-cabecalho > div {
+  min-width: 0;
+}
+
+.poke-cabecalho h3 {
+  font-size: 18px;
+  margin: 0;
+  line-height: 1.5;
+  text-transform: capitalize;
   text-align: center;
 }
 
-#resultado-pokemon h3 {
-  color: #fff;
-  font-size: 1rem;
-  text-transform: capitalize;
-  margin: 0 0 12px;
+.poke-numero {
+  display: block;
+  color: #8a8a8a;
+  font-size: 10px;
+  text-align: center;
 }
 
-#pokemon-imagem {
-  width: 140px;
+.nav {
+  --p: 3px;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 12px;
+  padding: 0;
+  clip-path: var(--pilula);
+}
+
+.poke-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.coluna h4 {
+  color: var(--amarelo);
+  font-size: 11px;
+  margin: 0 0 6px;
+}
+
+.coluna ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.coluna li {
+  font-size: 11px;
+  line-height: 2;
+  text-transform: capitalize;
+}
+
+.coluna-golpes {
+  text-align: right;
+}
+
+.centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.circulo {
+  flex-shrink: 0;
+  width: 168px;
+  height: 168px;
+  background: var(--cinza-claro);
+  display: grid;
+  place-items: center;
+  clip-path: polygon(
+    31.25% 0, 68.75% 0, 68.75% 6.25%, 81.25% 6.25%, 81.25% 12.5%, 87.5% 12.5%, 87.5% 18.75%, 93.75% 18.75%,
+    93.75% 31.25%, 100% 31.25%, 100% 68.75%, 93.75% 68.75%, 93.75% 81.25%, 87.5% 81.25%, 87.5% 87.5%,
+    81.25% 87.5%, 81.25% 93.75%, 68.75% 93.75%, 68.75% 100%, 31.25% 100%, 31.25% 93.75%, 18.75% 93.75%,
+    18.75% 87.5%, 12.5% 87.5%, 12.5% 81.25%, 6.25% 81.25%, 6.25% 68.75%, 0 68.75%, 0 31.25%, 6.25% 31.25%,
+    6.25% 18.75%, 12.5% 18.75%, 12.5% 12.5%, 18.75% 12.5%, 18.75% 6.25%, 31.25% 6.25%
+  );
+}
+
+.circulo img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
   image-rendering: pixelated;
-  margin: 0 auto 12px;
-  display: block;
-  background: #fff;
-  border-radius: 50%;
-  padding: 8px;
 }
 
 .tipos {
   display: flex;
-  justify-content: center;
-  gap: 8px;
+  gap: 8px 12px;
   flex-wrap: wrap;
-  margin-top: 8px;
+  justify-content: center;
 }
 
-.tipo-badge {
+.tipo-badge,
+.botao-ouvir {
+  --p: 2px;
   color: #fff;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.5px;
+  font-size: 8px;
+  padding: 4px 14px;
+  text-transform: capitalize;
+  clip-path: var(--pilula);
+}
+
+.botao-ouvir {
+  background: var(--azul);
+  font-family: var(--fonte);
+  min-height: 28px;
+}
+
+.poke-extra {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 4px dotted #3a3a3a;
+}
+
+.info-grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  text-align: center;
+}
+
+.info-grade dt {
+  color: var(--amarelo);
+  font-size: 9px;
+}
+
+.info-grade dd {
+  margin: 4px 0 0;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.descricao {
+  font-size: 10px;
+  line-height: 2;
+  color: #cfcfcf;
+  margin: 16px 0 0;
+}
+
+@media (hover: hover) {
+  .form-dex button:hover:not(:disabled) {
+    background: #ffe04d;
+  }
+
+  .nav:hover:not(:disabled),
+  .botao-ouvir:hover:not(:disabled) {
+    background: #5565e0;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-principal {
+    max-width: 680px;
+    padding-top: 40px;
+  }
+
+  .titulo-principal {
+    font-size: 22px;
+  }
+
+  .circulo {
+    width: 192px;
+    height: 192px;
+  }
+}
+
+@media (max-width: 560px) {
+  .titulo-principal {
+    font-size: 14px;
+  }
+
+  .dex {
+    padding: 14px;
+    margin-bottom: 28px;
+  }
+
+  .dex h2 {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .tela {
+    padding: 12px;
+  }
+
+  .painel {
+    padding: 14px;
+  }
+
+  .form-dex input {
+    padding: 12px;
+  }
+
+  .form-dex button {
+    font-size: 10px;
+    padding: 0 12px;
+  }
+
+  .poke-cabecalho h3 {
+    font-size: 14px;
+  }
+
+  .poke-corpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .centro {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .coluna li {
+    font-size: 10px;
+  }
+
+  .info-grade dd {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .container-principal {
+    padding-top: 16px;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .pokebola {
+    width: 48px;
+    height: 48px;
+  }
+
+  .titulo-principal {
+    font-size: 11px;
+  }
+
+  .dex {
+    padding: 10px;
+  }
+
+  .tela {
+    padding: 10px;
+  }
+
+  .painel {
+    padding: 12px;
+  }
+
+  .form-dex {
+    gap: 8px;
+  }
+
+  .form-dex button {
+    padding: 0 10px;
+  }
+
+  #resultado-cep dt,
+  #resultado-cep dd {
+    font-size: 10px;
+  }
+
+  .coluna h4 {
+    font-size: 10px;
+  }
+
+  .coluna li {
+    font-size: 9px;
+  }
+
+  .circulo {
+    width: 152px;
+    height: 152px;
+  }
+
+  .info-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .info-grade > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 359px) {
+  .poke-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coluna-golpes {
+    text-align: left;
+  }
 }
